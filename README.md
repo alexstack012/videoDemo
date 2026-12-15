@@ -14,7 +14,7 @@ The build writes a static site to `dist/` with relative asset URLs. Serve that f
 
 ## Media
 
-The basketball loop is 3.5 seconds and the other ambient clips are five seconds. All use silent H.264 and WebP posters. Every clip has a smaller mobile rendition. Mobile playback prioritizes the most visible collection. Hidden tabs and dialogs pause ambient playback. Reduced motion and data saving start with posters and allow explicit playback.
+The basketball loop is 3.5 seconds and the other ambient clips are five seconds. All use silent H.264 and WebP posters. Every clip has a smaller mobile rendition. Each collection video plays while at least 35% visible, including when multiple collections share the viewport. Hidden tabs and dialogs pause ambient playback. Reduced motion and data saving start with posters and allow explicit playback.
 
 Open **Media Credits** in the storefront footer for a visual source list. The following files live in `public/media/`. The Mixkit product images are still frames. The other product views are crops of the linked photographs.
 

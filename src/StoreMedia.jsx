@@ -30,15 +30,8 @@ export function usePlayback(enabled, slide) {
     const mobile = matchMedia("(max-width: 760px)");
     let active = true;
     function update() {
-      const eligible = videos.filter(
-        (v) => enabled && !document.hidden && ratios.get(v) >= 0.35,
-      );
-      const cards = eligible.filter((v) => v.classList.contains("cardVideo"));
-      const best = cards.sort((a, b) => ratios.get(b) - ratios.get(a))[0];
       for (const v of videos) {
-        const play =
-          eligible.includes(v) &&
-          (!mobile.matches || !cards.includes(v) || v === best);
+        const play = enabled && !document.hidden && ratios.get(v) >= 0.35;
         if (!play) {
           wanted.delete(v);
           failed.delete(v);
@@ -77,7 +70,7 @@ export function usePlayback(enabled, slide) {
           ratios.set(e.target, e.isIntersecting ? e.intersectionRatio : 0);
         update();
       },
-      { threshold: Array.from({ length: 101 }, (_, i) => i / 100) },
+      { threshold: 0.35 },
     );
     videos.forEach((v) => observer.observe(v));
     mobile.addEventListener("change", resize);

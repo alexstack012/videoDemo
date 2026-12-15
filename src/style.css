@@ -390,18 +390,25 @@ h2 {
 @media (prefers-reduced-motion: no-preference) {
   .reveal {
     transition:
-      opacity 440ms ease-in,
-      transform 440ms ease-in;
+      opacity 180ms ease-in,
+      transform 180ms ease-in;
+  }
+  .reveal.arrived {
+    transition-duration: 380ms;
+    transition-timing-function: ease-out;
+  }
+  .reveal.aboveViewport {
+    --reveal-offset: -8px;
   }
   .reveal:not(.arrived):not(:focus-within) {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(var(--reveal-offset, 8px));
   }
   @media (min-width: 551px) {
-    .cards > .reveal:nth-child(2) {
+    .cards > .reveal.arrived:nth-child(2) {
       transition-delay: 45ms;
     }
-    .cards > .reveal:nth-child(3) {
+    .cards > .reveal.arrived:nth-child(3) {
       transition-delay: 90ms;
     }
   }
@@ -715,16 +722,40 @@ dialog .feedback {
   line-height: 1.45;
   font-size: 14px;
 }
-.buildNotes table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
+.auditReport {
+  margin: 20px 0;
 }
-.buildNotes td,
-.buildNotes th {
-  padding: 7px 2px;
-  text-align: left;
-  border-bottom: 1px solid #c9ccbf;
+.auditReport figcaption {
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.auditReport button,
+.auditReport img,
+.reportViewer img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.auditReport button {
+  padding: 0;
+  cursor: zoom-in;
+}
+.reportViewer {
+  width: min(1467px, 96vw);
+  max-height: 94dvh;
+}
+.reportToolbar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--paper);
+  padding: 10px 16px;
+}
+.reportToolbar button {
+  padding: 6px 12px;
 }
 .buildNotes h3 {
   margin-top: 18px;

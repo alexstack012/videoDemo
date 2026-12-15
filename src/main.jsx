@@ -166,10 +166,14 @@ function App() {
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach((entry) => {
-          if (entry.intersectionRatio >= 0.08) {
-            entry.target.classList.add("arrived");
-            observer.unobserve(entry.target);
+          const arrived = entry.intersectionRatio >= 0.08;
+          if (!arrived) {
+            entry.target.classList.toggle(
+              "aboveViewport",
+              entry.boundingClientRect.top < (entry.rootBounds?.top ?? 0),
+            );
           }
+          entry.target.classList.toggle("arrived", arrived);
         }),
       { threshold: 0.08 },
     );
