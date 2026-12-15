@@ -1,0 +1,18 @@
+[
+  {
+    "profile": "Mobile 412 × 823",
+    "Performance": 100,
+    "Accessibility": 100,
+    "Best practices": 100,
+    "LCP": "1.5 s",
+    "CLS": "0"
+  },
+  {
+    "profile": "Desktop 1350 × 940",
+    "Performance": 100,
+    "Accessibility": 100,
+    "Best practices": 100,
+    "LCP": "0.3 s",
+    "CLS": "0"
+  }
+]
